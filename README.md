@@ -40,11 +40,11 @@ If you'd like to get a local copy up and running, just follow these steps.
 
 1.  **Clone the repo:**
     ```sh
-    git clone https://github.com/bmsitieeePES/ieeepes.git
+    git clone https://github.com/bmsitieeepes/ieeepes.git
     ```
 2.  **Go into the project directory:**
     ```sh
-    cd iee-pes
+    cd ieeepes
     ```
 3.  **Install the dependencies:**
     ```sh
@@ -75,4 +75,5 @@ You can also open an issue if you find something that needs fixing or have a sug
 ## Contact
 
 BMSIT&M IEEE PES Student Branch - Find us on Instagram [@bmsit\_ieee](https://www.instagram.com/bmsit_ieee/)
+
 
