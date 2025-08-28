@@ -1,14 +1,18 @@
-// src/components/navbar/Navbar.tsx
+
 import { useEffect, useState } from 'react';
 import '../css/navbar.css';
 import mainLogo from '../../public/Group_2_2x-removebg-preview.png';
 
 const Navbar = () => {
+  // State to track the currently active section in the viewport
   const [activeSection, setActiveSection] = useState('hero');
-  // Debug: log active section whenever it changes
-  useEffect(() => { console.log('Active section:', activeSection); }, [activeSection]);
+  // State to manage the visibility of the mobile menu
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  // This is for development purposes and can be removed in production.
+  useEffect(() => { console.log('Active section:', activeSection); }, [activeSection]);
 
+  // This effect handles scroll-spying to highlight the active navigation link
+  // and applies a 'scrolled' class to the navbar when the user scrolls down.
   useEffect(() => {
     const handleScroll = () => {
       const navbar = document.querySelector('.navbar') as HTMLElement;
@@ -18,13 +22,13 @@ const Navbar = () => {
         navbar?.classList.remove('scrolled');
       }
 
-      // If at the very top, force hero as active
+      // If at the very top of the page, force 'hero' as the active section.
       if (window.scrollY === 0) {
         setActiveSection('hero');
         return;
       }
 
-      // Find the section closest to the top (minus navbar height)
+      // Determine the active section by finding the one most visible in the viewport.
       const sections = document.querySelectorAll('section[id]');
       const navbarHeight = navbar?.offsetHeight || 0;
       let activeId = 'hero';
@@ -34,7 +38,7 @@ const Navbar = () => {
         const sectionEl = section as HTMLElement;
         const rect = sectionEl.getBoundingClientRect();
         const sectionMid = rect.top + rect.height / 2;
-        // The closer the midpoint is to the navbar, the more 'active' it is
+        // The section whose midpoint is closest to the top of the viewport is considered active.
         if (sectionMid - navbarHeight < window.innerHeight / 2 && sectionMid > maxVisible) {
           maxVisible = sectionMid;
           activeId = section.getAttribute('id') || '';
@@ -45,13 +49,18 @@ const Navbar = () => {
 
 
     window.addEventListener('scroll', handleScroll);
+    // Clean up the event listener when the component unmounts.
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Scrolls to a specific section on the page with a smooth animation.
+  // It also accounts for the height of the navbar to ensure the section is correctly positioned.
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
     e.preventDefault();
+    // Close the mobile menu after a link is clicked.
     setIsMobileMenuOpen(false);
 
+    // Special case for the 'hero' section to scroll to the top of the page.
     if (sectionId === 'hero') {
       window.scrollTo({
         top: 0,
@@ -63,6 +72,7 @@ const Navbar = () => {
     const element = document.getElementById(sectionId);
     if (!element) return;
 
+    // Calculate the position to scroll to, offsetting by the navbar's height.
     const navbar = document.querySelector('.navbar') as HTMLElement;
     const navbarHeight = navbar?.offsetHeight || 0;
     const elementPosition = element.offsetTop - navbarHeight;
@@ -73,6 +83,7 @@ const Navbar = () => {
     });
   };
 
+  // Defines the navigation items to be displayed in the navbar.
   const navItems = [
     { id: 'hero', label: 'Home' },
     { id: 'about', label: 'About' },
